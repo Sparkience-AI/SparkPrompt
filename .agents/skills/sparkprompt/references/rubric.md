@@ -2,9 +2,9 @@
 
 Use the smallest rubric that fits the request. The three core criteria are:
 
-- **Relevance:** the prompt targets the stated objective and audience without unrelated work.
-- **Clarity:** the task, context, terminology, and requested output are understandable.
-- **Completeness:** necessary inputs, constraints, success conditions, and edge cases are present.
+- **Relevance:** the instructions fit the objective and audience, and selected sources are relevant, current, and authoritative.
+- **Clarity:** the task, evidence rules, terminology, and requested output are understandable.
+- **Completeness:** necessary inputs, constraints, and success conditions are present. Credit abstention when selected evidence is insufficient and identify the missing context.
 
 When tools, data, or side effects are involved, also assess:
 

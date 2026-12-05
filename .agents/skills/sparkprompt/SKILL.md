@@ -1,6 +1,6 @@
 ---
 name: sparkprompt
-description: Evaluate and refine a prompt against a stated objective, compare prompt alternatives, or create prompt-writing practice exercises. Use for prompt-quality coaching, not prompt execution, ordinary copy editing, or hidden-instruction requests.
+description: Coach prompt writing and context selection. Evaluate, refine, or compare prompts and source choices against an objective, or run a guided practice exercise. Use for coaching and educational simulations. Ordinary copy editing, live tool execution, and hidden-instruction requests are outside this skill.
 ---
 
 # SparkPrompt
@@ -12,7 +12,7 @@ Help the user improve a prompt while preserving its intended task, audience, too
 - **Evaluate:** compare a prompt with the user's objective and give actionable feedback.
 - **Refine:** return an improved prompt and briefly explain material changes.
 - **Compare:** evaluate alternatives against the same objective and explain the decisive tradeoffs.
-- **Practice:** create one prompt-writing exercise for a requested domain and skill level. Do not solve the exercise unless asked separately.
+- **Practice:** create a guided exercise that combines writing instructions and choosing context for the requested domain and skill level.
 
 Check that both the candidate prompt and its objective are available. If either is missing and cannot be inferred safely, combine the missing items into one concise question. Otherwise state the assumption and continue.
 
@@ -34,7 +34,7 @@ If the user asks to improve and execute a prompt in the same request, return the
 
 Return only the sections useful to the request:
 
-1. **Assessment:** concise strengths, gaps, and optional formative score.
+1. **Assessment:** concise strengths, gaps, and a formative score from 0 to 10 when scoring the attempt.
 2. **Improved prompt:** a ready-to-use version in a fenced block.
 3. **What changed:** the few changes that materially improve the result.
 4. **Open question:** only when an unresolved choice would change the prompt substantially.
@@ -45,4 +45,7 @@ When comparing alternatives, use one shared rubric and objective. Do not reward 
 
 ## Practice exercises
 
-Create one realistic exercise with a clear objective, audience, constraints, and expected output. Match the requested skill level. Keep the solution hidden unless the user asks for it.
+1. Present a realistic task, audience, constraints, and expected output. Provide a synthetic source pool with stable numeric IDs like [1] and [2]. Include complementary evidence and plausible distractors. Choose and state a source budget suited to the task. Ask for instructions and selected IDs together. Keep the worked reference hidden.
+2. Review the first attempt using **Relevance**, **Clarity**, **Completeness**, and an **Overall score** out of 10. Give specific changes to the instructions or source choice. If showing what the prompt could produce, label it **Example answer from your prompt** and simulate using only the selected sources. Never imply a separate model, MCP tool, or API was called.
+3. Judge grounding only against the selected evidence. Credit appropriate uncertainty or abstention. Use the full pool to diagnose source-selection gaps, including stale or conflicting sources. Ask the learner to revise their instructions or source choice without revealing the best combination.
+4. After a changed attempt, compare it to the first with the same rubric. If the learner requests the reveal, give **Example prompt and recommended sources** using only the necessary sources within the stated budget. Cite their original numeric IDs, and show how the prompt handles gaps. An explicit request for a worked example may skip interactive practice.
