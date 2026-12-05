@@ -1,4 +1,4 @@
 interface:
   display_name: "SparkPrompt"
-  short_description: "Evaluate and refine prompts with a clear rubric"
-  default_prompt: "Use $sparkprompt to help me evaluate and improve a prompt; ask for any missing prompt or objective."
+  short_description: "Coach prompt writing and context selection"
+  default_prompt: "Use $sparkprompt to run a practice exercise where I write a prompt, select sources, and revise after feedback."
