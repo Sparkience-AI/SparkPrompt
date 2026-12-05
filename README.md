@@ -9,6 +9,12 @@ analysis, web features, and machine-learning experiments.
 
 Live Demo: <a href="https://sparkprompt.streamlit.app/">SparkPrompt</a>
 
+Open **Worked Example** in the sidebar to see a first attempt and revision without an API key. Live mode
+generates a task, a synthetic source pool, and a source budget suited to the exercise. Write
+instructions and select evidence within that budget,
+then inspect the exact model input and output. Both modes show feedback under Relevance,
+Clarity, and Completeness. Live mode unlocks the reference prompt after a revised attempt.
+
 ## 🌟 Features
 
 - **📝 Problem Statement Generation**: Automatically crafts concise and relevant problem statements based on your selected domain and skills.

@@ -39,19 +39,26 @@ class PromptService:
         safe_skills = _bounded(skills, label="Skills", limit=MAX_SKILLS_CHARACTERS)
         return self._provider.generate(build_problem_statement_prompt(safe_domain, safe_skills))
 
+    def evaluate(self, user_prompt: str, problem_statement: str) -> str:
+        safe_prompt = _bounded(user_prompt, label="Learner prompt", limit=MAX_PROMPT_CHARACTERS)
+        safe_exercise = _bounded(
+            problem_statement, label="Problem statement", limit=MAX_EXERCISE_CHARACTERS
+        )
+        return self._provider.generate(build_evaluation_prompt(safe_prompt, safe_exercise))
+
+    def refine(self, user_prompt: str, problem_statement: str, feedback: str) -> str:
+        safe_prompt = _bounded(user_prompt, label="Learner prompt", limit=MAX_PROMPT_CHARACTERS)
+        safe_exercise = _bounded(
+            problem_statement, label="Problem statement", limit=MAX_EXERCISE_CHARACTERS
+        )
+        return self._provider.generate(
+            build_refinement_prompt(safe_prompt, safe_exercise, feedback)
+        )
+
     def evaluate_and_refine(
         self,
         user_prompt: str,
         problem_statement: str,
     ) -> EvaluationResult:
-        safe_prompt = _bounded(user_prompt, label="Learner prompt", limit=MAX_PROMPT_CHARACTERS)
-        safe_exercise = _bounded(
-            problem_statement,
-            label="Problem statement",
-            limit=MAX_EXERCISE_CHARACTERS,
-        )
-        feedback = self._provider.generate(build_evaluation_prompt(safe_prompt, safe_exercise))
-        refined_prompt = self._provider.generate(
-            build_refinement_prompt(safe_prompt, safe_exercise, feedback)
-        )
-        return EvaluationResult(feedback=feedback, refined_prompt=refined_prompt)
+        feedback = self.evaluate(user_prompt, problem_statement)
+        return EvaluationResult(feedback, self.refine(user_prompt, problem_statement, feedback))
