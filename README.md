@@ -66,7 +66,9 @@ checkout and is not a standalone installed application.
 
 - **Generate Problem Statements**: Enter the domain and skills to generate a problem statement tailored to your requirements.
 - **Evaluate Prompts**: Submit prompts to receive feedback on their effectiveness and relevance.
-- **Refine Prompts**: Get suggestions to improve your prompts based on the generated problem statement.
+- **Refine Prompts**: Get a revised prompt you can paste into your target assistant.
+  For example, if the exercise asks you to write a prompt for a Spring Boot endpoint,
+  the revised prompt asks the coding assistant to implement that endpoint directly.
 
 ## 🎯 Significance
 
