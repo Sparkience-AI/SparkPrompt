@@ -233,19 +233,20 @@ def home():
 
     if not state.get("sparkprompt_task"):
         with st.form("exercise_settings"):
-            domain = st.selectbox(
+            domain = st.text_input(
                 "Domain",
-                [
-                    "AI",
-                    "Data Science",
-                    "Web Development",
-                    "Machine Learning",
-                    "Sales & Marketing",
-                    "Other",
-                ],
+                placeholder="e.g. Software engineering, customer support, data analysis",
+                max_chars=200,
             )
-            skills = st.text_input("Skills to practice", max_chars=1_000)
+            skills = st.text_input(
+                "Skills to practice",
+                placeholder="e.g. Write clear instructions, choose reliable sources",
+                max_chars=1_000,
+            )
             if st.form_submit_button("Generate exercise"):
+                if not domain.strip():
+                    st.warning("Enter a domain to practice in.")
+                    return
                 if not skills.strip():
                     st.warning("Enter at least one skill to practice.")
                     return
